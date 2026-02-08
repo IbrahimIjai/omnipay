@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Encapsulate styles under the shadow DOM root if possible, or use specific prefix */
+#omnipay-widget-root {
+	font-family: "Inter", sans-serif;
+}

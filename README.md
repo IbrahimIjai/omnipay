@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OmniPay Hackathon Project
 
-## Getting Started
+## Proejct Structure
 
-First, run the development server:
+- **web-base**: The Payment Platform (Dashboard & API).
+- **sdk**: The JS/React SDK for merchants.
+- **demo-vendor**: A sample e-commerce store using the SDK.
+
+## How to Run
+
+### 1. Start the Platform (Web Base)
+
+Queries database and handles payments.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+cd web-base
 pnpm dev
-# or
-bun dev
+# Runs on http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Build the SDK
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+If you make changes to the SDK source:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd sdk
+npm run build
+```
 
-## Learn More
+### 3. Start the Merchant Store (Demo Vendor)
 
-To learn more about Next.js, take a look at the following resources:
+Simulates a customer buying items.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cd demo-vendor
+# First time setup:
+pnpm add ../sdk
+pnpm dev
+# Runs on http://localhost:3001
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Testing Flow
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Open `http://localhost:3000/register` -> Connect Wallet -> Create Merchant.
+2. Go to `http://localhost:3000/dashboard` -> Copy your **API Key**.
+3. Open `demo-vendor/app/page.tsx` and paste your API Key into `useState("...")`.
+4. Go to `http://localhost:3001` -> Click "Buy with OmniPay".
+5. Scan the QR Code with your mobile wallet!
