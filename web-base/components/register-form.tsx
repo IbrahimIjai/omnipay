@@ -94,6 +94,7 @@ export function RegisterForm() {
 					<div className="relative flex-1">
 						<IconWallet className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
 						<Input
+							key={address || "empty"}
 							name="walletAddress"
 							id="walletAddress"
 							placeholder="0x..."

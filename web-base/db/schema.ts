@@ -46,3 +46,40 @@ export const invoices = pgTable("invoices", {
 	createdAt: timestamp("created_at").defaultNow().notNull(),
 	expiresAt: timestamp("expires_at").notNull(),
 });
+
+// Customer/User accounts for OmniPay
+export const users = pgTable("users", {
+	id: uuid("id").primaryKey().defaultRandom(),
+	email: text("email").notNull().unique(),
+	passwordHash: text("password_hash").notNull(),
+	walletAddress: text("wallet_address"),
+	// Yellow Network channel info
+	channelId: text("channel_id"),
+	channelStatus: text("channel_status", {
+		enum: ["none", "pending", "active", "closed"],
+	})
+		.default("none")
+		.notNull(),
+	balanceUsdc: decimal("balance_usdc", { precision: 10, scale: 2 })
+		.default("0.00")
+		.notNull(),
+	createdAt: timestamp("created_at").defaultNow().notNull(),
+	updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// User transactions history
+export const transactions = pgTable("transactions", {
+	id: uuid("id").primaryKey().defaultRandom(),
+	userId: uuid("user_id")
+		.references(() => users.id)
+		.notNull(),
+	invoiceId: uuid("invoice_id").references(() => invoices.id),
+	type: text("type", { enum: ["deposit", "payment", "withdrawal"] }).notNull(),
+	amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+	status: text("status", { enum: ["pending", "completed", "failed"] })
+		.default("pending")
+		.notNull(),
+	txHash: text("tx_hash"),
+	description: text("description"),
+	createdAt: timestamp("created_at").defaultNow().notNull(),
+});

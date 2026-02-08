@@ -3,7 +3,7 @@
 import { wagmiAdapter, projectId } from "@/config/wagmi-conifg";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createAppKit } from "@reown/appkit/react";
-import { mainnet, arbitrum } from "@reown/appkit/networks";
+import { sepolia } from "@reown/appkit/networks";
 import React, { type ReactNode } from "react";
 import { cookieToInitialState, WagmiProvider, type Config } from "wagmi";
 
@@ -16,21 +16,21 @@ if (!projectId) {
 
 // Set up metadata
 const metadata = {
-	name: "appkit-example",
-	description: "AppKit Example",
-	url: "https://appkitexampleapp.com", // origin must match your domain & subdomain
+	name: "OmniPay",
+	description: "Instant crypto payments powered by Yellow Network",
+	url: "https://omnipay.app",
 	icons: ["https://avatars.githubusercontent.com/u/179229932"],
 };
 
-// Create the modal
+// Create the modal - Use Sepolia for Yellow Network sandbox testing
 const modal = createAppKit({
 	adapters: [wagmiAdapter],
 	projectId,
-	networks: [mainnet, arbitrum],
-	defaultNetwork: mainnet,
+	networks: [sepolia],
+	defaultNetwork: sepolia,
 	metadata: metadata,
 	features: {
-		analytics: true, // Optional - defaults to your Cloud configuration
+		analytics: true,
 	},
 });
 
@@ -41,10 +41,16 @@ function Web3ContextProvider({
 	children: ReactNode;
 	cookies: string | null;
 }) {
-	const initialState = cookieToInitialState(
-		wagmiAdapter.wagmiConfig as Config,
-		cookies,
-	);
+	let initialState;
+	try {
+		initialState = cookieToInitialState(
+			wagmiAdapter.wagmiConfig as Config,
+			cookies,
+		);
+	} catch {
+		// Cookie parsing failed (URL-encoded or malformed), start fresh
+		initialState = undefined;
+	}
 
 	return (
 		<WagmiProvider

@@ -32,12 +32,18 @@ export async function POST(req: NextRequest) {
 				expiresAt: new Date(Date.now() + 15 * 60 * 1000),
 			})
 			.returning();
+		// Get the base URL from headers or use default
+		const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+		const paymentUrl = `${baseUrl}/pay/${invoice.id}`;
 
 		return NextResponse.json({
 			invoiceId: invoice.id,
 			address: merchant.walletAddress,
 			amount: amount,
-			qrCodeData: `ethereum:${merchant.walletAddress}?value=${amount}&token=USDC`,
+			merchantName: merchant.name,
+			paymentUrl: paymentUrl,
+			// QR code now links to OmniPay payment page
+			qrCodeData: paymentUrl,
 		});
 	} catch (error) {
 		console.error("Invoice Error:", error);
